@@ -39,6 +39,7 @@ from . import (
     go_bench,
     go_test_json,
     hyperfine,
+    jfr,
     junit,
     pg_stat_statements,
     pprof,
@@ -94,6 +95,7 @@ profile_formats.register(
     "pg-stat-statements",
     ProfileFormat(pg_stat_statements.sniff, to_v1=pg_stat_statements.to_v1),
 )
+profile_formats.register("jfr", ProfileFormat(jfr.sniff, jfr.read))
 profile_formats.register("collapsed", ProfileFormat(collapsed.sniff, collapsed.read))
 
 
